@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla FPO Investment Banking Pitch Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E82127;
+            --secondary: #00D4FF;
+            --bg-dark: #0A0A0F;
+            --bg-card: #13131C;
+            --bg-accent: #1A1A28;
+            --text-primary: #FFFFFF;
+            --text-secondary: #9CA3AF;
+            --text-accent: #60FFCA;
+            --border: rgba(255, 255, 255, 0.08);
+            --glow: rgba(232, 33, 39, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated background gradient */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(232, 33, 39, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(96, 255, 202, 0.04) 0%, transparent 50%);
+            animation: drift 30s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(3deg); }
+            66% { transform: translate(-20px, 20px) rotate(-3deg); }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 0 2rem;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .logo-section h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo-section p {
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 3rem;
+            animation: fadeInRight 0.8s ease 0.2s backwards;
+        }
+
+        .stat-item {
+            text-align: right;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Grid layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-accent);
+            font-size: 1.25rem;
+        }
+
+        /* Metric cards */
+        .metric-large {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, var(--text-accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+            line-height: 1.2;
+        }
+
+        .metric-change {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .metric-change.positive {
+            background: rgba(96, 255, 202, 0.1);
+            color: var(--text-accent);
+        }
+
+        .metric-change.negative {
+            background: rgba(232, 33, 39, 0.1);
+            color: var(--primary);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            background: var(--bg-accent);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+        }
+
+        tr:hover td {
+            background: var(--bg-accent);
+        }
+
+        /* Progress bars */
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-accent);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* List items */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+        }
+
+        .list-item:hover {
+            background: var(--bg-accent);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .list-value {
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Wide card */
+        .card-wide {
+            grid-column: 1 / -1;
+        }
+
+        /* Section divider */
+        .section-divider {
+            margin: 4rem 0 3rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        /* Highlights */
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .highlight-item {
+            background: var(--bg-accent);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .highlight-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-accent);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Stagger animations for cards */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-end;
+            }
+
+            .logo-section h1 {
+                font-size: 1.75rem;
+            }
+
+            .metric-large {
+                font-size: 2rem;
+            }
+        }
+
+        /* Pulse animation for important metrics */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>TESLA FPO</h1>
+                    <p>Investment Banking Pitch • 2025</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Market Cap</div>
+                        <div class="stat-value">$1.5T</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">FPO Amount</div>
+                        <div class="stat-value">$15B</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Date</div>
+                        <div class="stat-value">2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Executive Summary Cards -->
+        <div class="dashboard-grid" style="margin-top: 3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Follow-on Offering</div>
+                    <div class="card-icon">💰</div>
+                </div>
+                <div class="metric-large">$15B</div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Primary dilutive offering to support AI & robotics expansion</p>
+                <div style="margin-top: 1rem;">
+                    <span class="metric-change positive">↑ Strategic Capital Raise</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Cash Reserves</div>
+                    <div class="card-icon">🏦</div>
+                </div>
+                <div class="metric-large">$41.6B</div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Current cash position before FPO</p>
+                <div style="margin-top: 1rem;">
+                    <span class="metric-change positive">↑ Strong Balance Sheet</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Forward EV/EBITDA</div>
+                    <div class="card-icon">📊</div>
+                </div>
+                <div class="metric-large">99.3x</div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Tech platform valuation vs automotive peers at ~6x</p>
+                <div style="margin-top: 1rem;">
+                    <span class="metric-change positive">↑ Premium Multiple</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">FSD Training Data</div>
+                    <div class="card-icon">🤖</div>
+                </div>
+                <div class="metric-large">6.9B</div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Miles of supervised autonomous driving data</p>
+                <div style="margin-top: 1rem;">
+                    <span class="metric-change positive">↑ Unique Advantage</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Robotaxi Target</div>
+                    <div class="card-icon">🚕</div>
+                </div>
+                <div class="metric-large">1M</div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Robotaxis planned by 2035</p>
+                <div style="margin-top: 1rem;">
+                    <span class="metric-change positive">↑ 88% of Enterprise Value</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Annual R&D + CapEx</div>
+                    <div class="card-icon">🔬</div>
+                </div>
+                <div class="metric-large">$12-15B</div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Projected annual investment budget</p>
+                <div style="margin-top: 1rem;">
+                    <span class="metric-change positive">↑ Innovation Lead</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Analysis Section -->
+        <div class="section-divider">
+            <h2 class="section-title">Market Analysis</h2>
+            <p class="section-subtitle">Global EV & Autonomous Vehicle Landscape</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card card-wide">
+                <div class="card-header">
+                    <div class="card-title">Global EV Production Growth</div>
+                    <div class="card-icon">🌍</div>
+                </div>
+                <div class="highlight-grid">
+                    <div class="highlight-item">
+                        <div class="highlight-value">17.3M</div>
+                        <div class="highlight-label">Units Produced (2024)</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-value">+25%</div>
+                        <div class="highlight-label">YoY Growth</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-value">12.4M</div>
+                        <div class="highlight-label">China Production</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-value">9.6%</div>
+                        <div class="highlight-label">US Market Share</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Autonomous Vehicle Market</div>
+                    <div class="card-icon">🚗</div>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">2025 Market Size</span>
+                    <span class="list-value" style="color: var(--text-accent);">$273.75B</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">2035 Projection</span>
+                    <span class="list-value" style="color: var(--text-accent);">$5.4T</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">CAGR</span>
+                    <span class="list-value" style="color: var(--text-accent);">34.8%</span>
+                </div>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                        Driven by AI maturation and MaaS adoption
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Market Adoption</div>
+                    <div class="card-icon">📈</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Emerging Markets MaaS Willingness</span>
+                        <span style="color: var(--text-accent); font-weight: 600;">50%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>China Global Production Share</span>
+                        <span style="color: var(--text-accent); font-weight: 600;">72%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 72%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Light Truck EV Market Share</span>
+                        <span style="color: var(--text-accent); font-weight: 600;">79%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 79%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Competitive Benchmarking -->
+        <div class="section-divider">
+            <h2 class="section-title">Competitive Landscape</h2>
+            <p class="section-subtitle">Valuation Multiples Comparison</p>
+        </div>
+
+        <div class="card card-wide">
+            <div class="card-header">
+                <div class="card-title">Key Competitor Analysis</div>
+                <div class="card-icon">🏆</div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Ticker</th>
+                            <th>Market Cap</th>
+                            <th>FWD EV/EBITDA</th>
+                            <th>FWD P/E</th>
+                            <th>FWD EV/Rev</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: rgba(232, 33, 39, 0.05);">
+                            <td style="font-weight: 700;">Tesla Inc</td>
+                            <td>TSLA US</td>
+                            <td>$1,501.44B</td>
+                            <td style="color: var(--text-accent);">99.34x</td>
+                            <td>208.19x</td>
+                            <td>13.74x</td>
+                        </tr>
+                        <tr>
+                            <td>Toyota Motor</td>
+                            <td>7203 JP</td>
+                            <td>$315.13B</td>
+                            <td>6.49x</td>
+                            <td>10.36x</td>
+                            <td>0.76x</td>
+                        </tr>
+                        <tr>
+                            <td>BYD Co Ltd</td>
+                            <td>1211 HK</td>
+                            <td>$120.16B</td>
+                            <td>6.36x</td>
+                            <td>16.96x</td>
+                            <td>0.83x</td>
+                        </tr>
+                        <tr>
+                            <td>General Motors</td>
+                            <td>GM US</td>
+                            <td>$75.38B</td>
+                            <td>3.68x</td>
+                            <td>7.07x</td>
+                            <td>0.39x</td>
+                        </tr>
+                        <tr>
+                            <td>Ford Motor</td>
+                            <td>F US</td>
+                            <td>$53.64B</td>
+                            <td>3.89x</td>
+                            <td>8.84x</td>
+                            <td>0.35x</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-accent); border-radius: 8px;">
+                <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                    <strong style="color: var(--text-primary);">Key Insight:</strong> Tesla's 99x EV/EBITDA multiple reflects its positioning as an AI/tech platform rather than traditional automotive manufacturer. Legacy OEMs trade at 3-6x multiples due to cyclical commodity exposure.
+                </p>
+            </div>
+        </div>
+
+        <!-- Strategic Initiatives -->
+        <div class="section-divider">
+            <h2 class="section-title">Strategic Initiatives</h2>
+            <p class="section-subtitle">Capital Deployment & Innovation Pipeline</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Cybercab Program</div>
+                    <div class="card-icon">🚕</div>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Manufacturing Cost</span>
+                    <span class="list-value">$40-45K</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">vs. Waymo Cost</span>
+                    <span class="list-value" style="color: var(--primary);">$200K</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Target Fleet Size</span>
+                    <span class="list-value">1M by 2035</span>
+                </div>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <span class="metric-change positive">↑ 5x Cost Advantage</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Optimus Humanoid Robot</div>
+                    <div class="card-icon">🤖</div>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                    Humanoid robotics platform leveraging Tesla's AI infrastructure and manufacturing scale
+                </p>
+                <div class="highlight-grid" style="grid-template-columns: 1fr;">
+                    <div class="highlight-item">
+                        <div class="highlight-value">AI5</div>
+                        <div class="highlight-label">Proprietary Semiconductor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Energy Storage</div>
+                    <div class="card-icon">⚡</div>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Target Capacity</span>
+                    <span class="list-value">100 GWh</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Segment Growth</span>
+                    <span class="list-value" style="color: var(--text-accent);">Double-digit</span>
+                </div>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                        Expanding beyond automotive into grid-scale energy solutions
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Vertical Integration</div>
+                    <div class="card-icon">🔗</div>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                    Domestic sourcing of critical minerals (lithium, graphite) to mitigate geopolitical trade risks
+                </p>
+                <div style="margin-top: 1rem;">
+                    <span class="metric-change positive">↑ Tariff Insulation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Highlights -->
+        <div class="section-divider">
+            <h2 class="section-title">Financial Highlights</h2>
+            <p class="section-subtitle">Revenue Mix & Value Drivers</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Revenue Segments</div>
+                    <div class="card-icon">💵</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Automotive</span>
+                        <span style="color: var(--text-secondary);">Stagnant</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%; background: linear-gradient(90deg, var(--text-secondary), rgba(156, 163, 175, 0.5));"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Energy</span>
+                        <span style="color: var(--text-accent);">+Double-digit</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 15%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Software & Services</span>
+                        <span style="color: var(--text-accent);">+Double-digit</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Long-term Value Mix</div>
+                    <div class="card-icon">🎯</div>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Robotaxis & Autonomous</span>
+                    <span class="list-value" style="color: var(--text-accent); font-size: 1.5rem;">88%</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Other Segments</span>
+                    <span class="list-value">12%</span>
+                </div>
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(96, 255, 202, 0.05); border-radius: 8px; border-left: 3px solid var(--text-accent);">
+                    <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                        <strong style="color: var(--text-primary);">AI-Native Identity:</strong> Majority of enterprise value derived from autonomous technology and software services
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Market Challenges</div>
+                    <div class="card-icon">⚠️</div>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Federal Tax Credits</span>
+                    <span class="list-value" style="color: var(--primary);">Removed</span>
+                    </div>
+                <div class="list-item">
+                    <span class="list-label">Early Adopter Demand</span>
+                    <span class="list-value" style="color: var(--primary);">Saturated</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Charging Infrastructure</span>
+                    <span class="list-value" style="color: var(--primary);">1:42 Ratio</span>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.75rem; color: var(--text-secondary);">
+                    Only 1 public charging port per 42 new EVs registered
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Competitive Advantages</div>
+                    <div class="card-icon">⭐</div>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">FSD Data Superiority</span>
+                    <span class="list-value" style="color: var(--text-accent);">6.9B miles</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Cost Leadership</span>
+                    <span class="list-value" style="color: var(--text-accent);">5x lower</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-label">Tech Multiple</span>
+                    <span class="list-value" style="color: var(--text-accent);">45x EBITDA</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Use of Proceeds -->
+        <div class="section-divider">
+            <h2 class="section-title">Use of Proceeds</h2>
+            <p class="section-subtitle">$15 Billion Capital Allocation</p>
+        </div>
+
+        <div class="card card-wide">
+            <div class="card-header">
+                <div class="card-title">Capital Deployment Strategy</div>
+                <div class="card-icon">📊</div>
+            </div>
+            <div class="highlight-grid">
+                <div class="highlight-item">
+                    <div class="highlight-value">$5-6B</div>
+                    <div class="highlight-label">Cybercab Manufacturing</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-value">$3-4B</div>
+                    <div class="highlight-label">AI5 Chip Development</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-value">$2-3B</div>
+                    <div class="highlight-label">Optimus Program</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-value">$2-3B</div>
+                    <div class="highlight-label">Vertical Integration</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-value">$1-2B</div>
+                    <div class="highlight-label">Energy Storage Expansion</div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-accent); border-radius: 12px;">
+                <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Strategic Rationale</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.875rem;">
+                        ✓ Fortify balance sheet ahead of massive capital expenditures
+                    </li>
+                    <li style="padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.875rem;">
+                        ✓ Accelerate transition from vehicle manufacturer to AI/robotics powerhouse
+                    </li>
+                    <li style="padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.875rem;">
+                        ✓ Insulate from geopolitical trade volatility through domestic sourcing
+                    </li>
+                    <li style="padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.875rem;">
+                        ✓ Maintain technological lead over heavily subsidized Chinese competitors
+                    </li>
+                    <li style="padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.875rem;">
+                        ✓ Capture low-cost equity capital at premium valuations
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Investment Thesis -->
+        <div class="section-divider">
+            <h2 class="section-title">Investment Thesis</h2>
+            <p class="section-subtitle">Key Takeaways</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card" style="background: linear-gradient(135deg, rgba(232, 33, 39, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);">
+                <div class="card-header">
+                    <div class="card-title">Market Position</div>
+                    <div class="card-icon">🎯</div>
+                </div>
+                <p style="font-size: 0.95rem; line-height: 1.7;">
+                    Tesla transitions from automotive manufacturer to AI-native firm with 88% of enterprise value derived from autonomous technology and robotics. The company stands at the epicenter of a $5.4T autonomous vehicle market by 2035.
+                </p>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, rgba(96, 255, 202, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);">
+                <div class="card-header">
+                    <div class="card-title">Timing</div>
+                    <div class="card-icon">⏰</div>
+                </div>
+                <p style="font-size: 0.95rem; line-height: 1.7;">
+                    FPO positioned during record-high equity valuations and resurging tech markets. Stock trades at significant premium (99x EV/EBITDA vs 3-6x for legacy auto), creating optimal window for low-cost capital.
+                </p>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(232, 33, 39, 0.05) 100%);">
+                <div class="card-header">
+                    <div class="card-title">Competitive Moat</div>
+                    <div class="card-icon">🛡️</div>
+                </div>
+                <p style="font-size: 0.95rem; line-height: 1.7;">
+                    6.9 billion miles of FSD data creates insurmountable training advantage. Cybercab manufacturing cost of $40-45K vs Waymo's $200K represents 5x cost leadership in autonomous vehicle deployment.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 0.5rem;">
+                <strong style="color: var(--text-primary);">Tesla Inc. Follow-on Public Offering</strong>
+            </p>
+            <p style="font-size: 0.75rem; color: var(--text-secondary);">
+                Investment Banking Pitch • December 2025 • Confidential
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.75rem;">
+                This dashboard is for informational purposes only and does not constitute an offer to sell or solicitation to buy securities.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Animate progress bars on load
+        window.addEventListener('load', function() {
+            const progressFills = document.querySelectorAll('.progress-fill');
+            progressFills.forEach((fill, index) => {
+                const width = fill.style.width;
+                fill.style.width = '0%';
+                setTimeout(() => {
+                    fill.style.width = width;
+                }, 100 + (index * 100));
+            });
+        });
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for card animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
